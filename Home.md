@@ -1,102 +1,132 @@
-# Baby Hypervisor
+# Baby Hypervisor: A Foundational Virtualization Platform
 
-## Overview
+## What is Baby Hypervisor?
 
-Baby Hypervisor is a lightweight, educational hypervisor implementation designed to demonstrate core virtualization concepts. Built for learning and experimentation, it provides a simplified yet functional virtualization platform that showcases how modern hypervisors manage virtual machines.
+Baby Hypervisor represents a minimalist approach to virtualization technology, crafted specifically for educational purposes and hands-on learning. This project strips away the complexity of enterprise hypervisors to reveal the fundamental principles that power modern virtual machine management.
 
-This project serves as an excellent starting point for anyone interested in understanding virtualization technology, operating system internals, and low-level system programming.
+Whether you're a student exploring operating systems, a developer curious about low-level programming, or a researcher investigating virtualization architectures, Baby Hypervisor provides a transparent, approachable platform for understanding how virtual machines operate at their core.
 
-## Features
+## Core Capabilities
 
-### Multiple VM Support
-- Run multiple virtual machines concurrently
-- Independent memory spaces for each VM
-- Isolated execution environments
-- Efficient resource allocation and scheduling
+### Concurrent Virtual Machine Execution
 
-### Snapshotting
-- Save VM state at any point in time
-- Restore VMs to previous states
-- Useful for debugging and testing scenarios
-- Minimal overhead snapshot implementation
+The hypervisor enables simultaneous operation of multiple isolated virtual machines, each with:
 
-### Instruction Set
-- Custom instruction set for VM operations
-- Support for basic arithmetic and logical operations
-- Memory access instructions
-- Control flow management
-- I/O operations
+- **Dedicated Memory Allocation**: Every VM receives its own protected memory region, preventing interference between instances
+- **Independent Processing Context**: VMs execute in isolation with their own execution state
+- **Dynamic Resource Distribution**: Intelligent allocation ensures fair resource sharing across all running instances
+- **Efficient Task Switching**: Low-overhead context switches maintain performance even with multiple active VMs
 
-### Roadmap: Live Migration
-- **Planned Feature**: Live migration of running VMs between hosts
-- Zero-downtime VM transfers
-- Network-aware migration protocols
-- State synchronization mechanisms
+### State Preservation Through Snapshots
 
-## How to Compile and Run
+Capture and restore VM states with the integrated snapshot mechanism:
 
-### Prerequisites
-- GCC or compatible C compiler
-- Make build system
-- Linux-based operating system (recommended)
+- **Point-in-Time Capture**: Freeze VM state at critical moments for later restoration
+- **Rapid Recovery**: Quickly revert to known-good states when testing or debugging
+- **Development-Friendly**: Experiment freely knowing you can always restore to a stable baseline
+- **Lightweight Storage**: Efficient snapshot format minimizes disk space requirements
 
-### Compilation
+### Custom Virtual Instruction Architecture
+
+The hypervisor implements a purpose-built instruction set featuring:
+
+- **Mathematical Operations**: Addition, subtraction, multiplication, and division primitives
+- **Logic Processing**: Bitwise operations and boolean logic instructions
+- **Memory Manipulation**: Load, store, and transfer operations for data management
+- **Flow Control**: Conditional and unconditional branching for program logic
+- **Input/Output Handling**: Instructions for interacting with virtual devices
+
+### Future Direction: VM Mobility
+
+Planned enhancement for seamless VM migration:
+
+- **Live Transfer**: Move running VMs between physical hosts without stopping execution
+- **Continuous Availability**: Maintain service uptime during migration operations
+- **Network-Optimized Protocols**: Efficient transfer mechanisms for minimal migration time
+- **State Consistency**: Ensure perfect synchronization during the migration process
+
+## Building the Hypervisor
+
+### System Requirements
+
+Before compilation, ensure you have:
+
+- A modern C compiler (GCC 7.0+ or Clang 6.0+)
+- GNU Make utility for build automation
+- A Linux environment (Ubuntu 20.04+ or similar distributions recommended)
+- At least 2GB available RAM for testing
+
+### Compilation Process
 
 ```bash
-# Clone the repository
+# Obtain the source code
 git clone https://github.com/manamsriram/baby_hypervisor.git
+
+# Navigate to the project directory
 cd baby_hypervisor
 
-# Build the project
+# Compile all components
 make
+
+# Verify successful build
+./baby_hypervisor --version
 ```
 
-### Running the Hypervisor
+## Operating the Hypervisor
 
-#### Cold Start
-Start a new VM from scratch:
+### Fresh VM Initialization (Cold Start)
+
+To launch a new virtual machine from initial state:
 
 ```bash
 ./baby_hypervisor --cold-start --vm-config vm1.conf
 ```
 
-#### Warm Start
-Restore a VM from a saved snapshot:
+This creates a VM using the specified configuration file and boots it from scratch.
+
+### Snapshot-Based Restoration (Warm Start)
+
+To resume a VM from a previously saved snapshot:
 
 ```bash
 ./baby_hypervisor --warm-start --snapshot vm1_snapshot.snap
 ```
 
-#### Running Multiple VMs
-Launch multiple virtual machines simultaneously:
+This rapidly restores the VM to its exact state when the snapshot was created.
+
+### Multi-VM Deployment
+
+For running several VMs simultaneously, you have two approaches:
+
+**Individual Launch Method:**
 
 ```bash
-# Terminal 1: Start first VM
+# First terminal - Launch VM #1
 ./baby_hypervisor --cold-start --vm-config vm1.conf --vm-id 1
 
-# Terminal 2: Start second VM
+# Second terminal - Launch VM #2
 ./baby_hypervisor --cold-start --vm-config vm2.conf --vm-id 2
 
-# Terminal 3: Start third VM
+# Third terminal - Launch VM #3
 ./baby_hypervisor --cold-start --vm-config vm3.conf --vm-id 3
 ```
 
-Or use the batch launcher:
+**Batch Processing Method:**
 
 ```bash
 ./baby_hypervisor --batch --vm-configs vm1.conf,vm2.conf,vm3.conf
 ```
 
-### Configuration Files
+## Configuration Guide
 
-Example VM configuration (`vm1.conf`):
+Create VM configuration files using the INI format:
 
 ```ini
 [vm]
-name = VM1
+name = DevelopmentVM
 memory_size = 512M
 vcpus = 2
-disk_image = vm1.img
+disk_image = dev_vm.img
 network = nat
 
 [snapshot]
@@ -104,155 +134,211 @@ enabled = true
 interval = 300
 ```
 
-## Example Usage
+**Configuration Parameters:**
 
-### Basic VM Creation and Execution
+- `name`: Human-readable identifier for the VM
+- `memory_size`: RAM allocation (supports M/G suffixes)
+- `vcpus`: Number of virtual CPU cores
+- `disk_image`: Path to the virtual disk file
+- `network`: Network configuration mode (nat, bridge, or none)
+- `interval`: Automatic snapshot interval in seconds
+
+## Practical Applications
+
+### Software Development and Testing
+
+Developers can use Baby Hypervisor to:
+
+- Test applications across multiple isolated environments simultaneously
+- Create reproducible build and test configurations
+- Snapshot stable states before making risky changes
+- Quickly reset environments between test runs
+
+### Operating Systems Education
+
+Ideal for academic settings where students can:
+
+- Examine hypervisor internals without enterprise complexity
+- Experiment with scheduling and resource allocation algorithms
+- Study memory virtualization and address translation
+- Understand CPU virtualization techniques
+
+### Research and Prototyping
+
+Researchers benefit from:
+
+- A modifiable codebase for testing novel virtualization concepts
+- Low overhead for performance experiments
+- Clear architecture for implementing new features
+- Simplified debugging compared to production hypervisors
+
+## Hands-On Examples
+
+### Creating Your First VM
 
 ```bash
-# Create a VM configuration
-cat > example_vm.conf << EOF
+# Generate a basic configuration
+cat > first_vm.conf << EOF
 [vm]
-name = ExampleVM
+name = MyFirstVM
 memory_size = 256M
 vcpus = 1
-disk_image = example.img
+disk_image = first.img
 EOF
 
-# Run the VM
-./baby_hypervisor --cold-start --vm-config example_vm.conf
+# Launch the VM
+./baby_hypervisor --cold-start --vm-config first_vm.conf
 ```
 
-### Taking Snapshots
+### Working with Snapshots
 
 ```bash
-# Run VM with snapshot support
+# Start VM with snapshot support enabled
 ./baby_hypervisor --cold-start --vm-config vm1.conf --enable-snapshots
 
-# Take a snapshot (from hypervisor console)
-snapshot create vm1_checkpoint1
+# From the hypervisor console, create a snapshot
+snapshot create stable_baseline
 
-# List snapshots
+# View all available snapshots
 snapshot list
 
-# Restore from snapshot
-snapshot restore vm1_checkpoint1
+# Restore to a specific snapshot
+snapshot restore stable_baseline
 ```
 
-### Monitoring VMs
+### VM Management and Monitoring
 
 ```bash
-# View running VMs
+# Display all running VMs
 ./baby_hypervisor --list-vms
 
-# Monitor VM statistics
+# Monitor real-time statistics for a specific VM
 ./baby_hypervisor --monitor --vm-id 1
 
-# View VM console output
+# Access the console output of a VM
 ./baby_hypervisor --console --vm-id 1
 ```
 
-## Roadmap
+## Development Roadmap
 
-### Current Features (v0.1)
-- ✅ Basic VM creation and execution
-- ✅ Multiple VM support
-- ✅ Snapshotting capability
-- ✅ Custom instruction set
-- ✅ Memory management
+### Version 0.1 (Current Release)
 
-### Upcoming Features (v0.2)
-- 🔄 Live migration support
-- 🔄 Enhanced networking capabilities
-- 🔄 Improved snapshot compression
-- 🔄 Web-based management interface
+- ✅ VM lifecycle management (create, start, stop, destroy)
+- ✅ Multi-VM concurrent execution
+- ✅ Complete snapshot and restore functionality
+- ✅ Custom instruction set implementation
+- ✅ Virtual memory management system
 
-### Future Enhancements (v1.0+)
-- 📋 GPU passthrough
-- 📋 Advanced scheduling algorithms
-- 📋 Container integration
-- 📋 Distributed hypervisor clustering
-- 📋 Security hardening features
+### Version 0.2 (In Progress)
 
-## Architecture
+- 🔄 Live migration between physical hosts
+- 🔄 Advanced networking with virtual switches
+- 🔄 Compressed snapshot storage
+- 🔄 Web-based management dashboard
+- 🔄 Performance profiling tools
 
-Baby Hypervisor follows a modular architecture:
+### Version 1.0+ (Future Vision)
 
-- **Core Engine**: Manages VM lifecycle and resource allocation
-- **Memory Manager**: Handles virtual memory and page tables
-- **CPU Emulator**: Executes guest instructions
-- **Snapshot Manager**: Handles VM state persistence
-- **Network Stack**: Provides virtual networking capabilities
+- 📋 GPU virtualization and passthrough
+- 📋 Sophisticated scheduling algorithms (CFS, priority-based)
+- 📋 Container technology integration
+- 📋 Distributed hypervisor clustering for high availability
+- 📋 Enhanced security features (encrypted VMs, secure boot)
 
-## Performance Considerations
+## Technical Architecture
 
-- Lightweight design minimizes overhead
-- Optimized context switching between VMs
-- Efficient memory management with lazy allocation
-- Direct hardware access where possible
+Baby Hypervisor employs a modular design:
 
-## Troubleshooting
+**Core Engine**: Orchestrates VM lifecycle events and coordinates resource provisioning
 
-### Common Issues
+**Memory Manager**: Implements virtual-to-physical address translation and page table management
 
-**VM fails to start**
+**CPU Emulator**: Interprets and executes guest instruction streams
+
+**Snapshot Manager**: Serializes and deserializes VM state to persistent storage
+
+**Network Stack**: Provides virtual network interfaces and packet routing
+
+## Performance Optimization
+
+The hypervisor achieves efficiency through:
+
+- **Minimal Overhead Design**: Streamlined code paths reduce virtualization tax
+- **Fast Context Switching**: Optimized state transitions between VMs
+- **Lazy Memory Allocation**: Physical memory assigned only when actually needed
+- **Hardware-Assisted Virtualization**: Leverages CPU virtualization extensions when available
+
+## Troubleshooting Guide
+
+### VM Launch Failures
+
+If a VM fails to start:
+
 ```bash
-# Check configuration file syntax
+# Validate configuration file syntax
 ./baby_hypervisor --validate-config vm1.conf
-```
 
-**Memory allocation errors**
-```bash
-# Reduce memory_size in configuration
-# Ensure sufficient system memory available
+# Check system resource availability
 free -h
+df -h
 ```
 
-**Snapshot restoration fails**
+### Memory-Related Errors
+
+When encountering memory allocation issues:
+
+1. Reduce the `memory_size` parameter in your configuration
+2. Close other applications to free system RAM
+3. Check for memory leaks if VMs are repeatedly started/stopped
+
+### Snapshot Problems
+
+If snapshot operations fail:
+
 ```bash
 # Verify snapshot file integrity
 ./baby_hypervisor --verify-snapshot vm1_snapshot.snap
+
+# Check available disk space
+df -h /path/to/snapshots
+
+# Ensure proper file permissions
+ls -la vm1_snapshot.snap
 ```
 
-## Contributing
+## Contributing to the Project
 
-Contributions are welcome! Please:
+We welcome contributions from the community:
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. Fork the repository to your GitHub account
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Make your changes with clear, descriptive commits
+4. Push to your fork: `git push origin feature/your-feature-name`
+5. Submit a Pull Request with a detailed description
 
-## Support
+## Getting Support
 
-### Getting Help
+### Finding Help
 
-- **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/manamsriram/baby_hypervisor/issues)
-- **Discussions**: Join conversations in [GitHub Discussions](https://github.com/manamsriram/baby_hypervisor/discussions)
-- **Documentation**: Check the [Wiki](https://github.com/manamsriram/baby_hypervisor/wiki) for detailed guides
+- **Bug Reports**: File issues at [GitHub Issues](https://github.com/manamsriram/baby_hypervisor/issues)
+- **Feature Requests**: Share ideas in [GitHub Discussions](https://github.com/manamsriram/baby_hypervisor/discussions)
+- **Documentation**: Browse the [Wiki](https://github.com/manamsriram/baby_hypervisor/wiki) for detailed guides
 
-### Contact
+### Best Practices for Support
 
-For questions or support:
-- Open an issue on GitHub
-- Check existing documentation and wiki pages
-- Review closed issues for similar problems
+1. Search existing issues before creating new ones
+2. Include configuration files and error messages in bug reports
+3. Provide system information (OS, kernel version, compiler version)
+4. Check closed issues for solutions to similar problems
 
-### Community
+## Project License
 
-Join our community of developers and enthusiasts:
-- Star the repository to show support
-- Watch for updates and new releases
-- Share your use cases and implementations
-
-## License
-
-This project is open source. Please see the LICENSE file in the repository for details.
+This project is distributed under an open source license. Refer to the LICENSE file in the repository for complete terms.
 
 ## Acknowledgments
 
-Thanks to all contributors and the open source community for making this project possible.
+Special thanks to all contributors, testers, and community members who have helped shape Baby Hypervisor into an effective learning tool.
 
 ---
 
-**Ready to get started?** Clone the repository and launch your first VM today!
+**Ready to explore virtualization?** Start by cloning the repository and launching your first VM today!
